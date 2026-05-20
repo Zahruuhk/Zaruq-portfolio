@@ -1,0 +1,178 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+
+function App() {
+  return (
+    <div>
+      <Navbar />
+      <Hero />
+      <About />
+    </div>
+  );
+}
+
+export default App;
+
+navbar
+const Navbar = () => {
+  return (
+    <nav className="fixed w-full bg-slate-900 shadow-lg z-50">
+      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        
+        <h1 className="text-2xl font-bold text-blue-500">
+          Zaruq.dev
+        </h1>
+
+        <ul className="hidden md:flex gap-8 text-lg">
+          <li className="hover:text-blue-400 cursor-pointer">Home</li>
+          <li className="hover:text-blue-400 cursor-pointer">About</li>
+          <li className="hover:text-blue-400 cursor-pointer">Projects</li>
+          <li className="hover:text-blue-400 cursor-pointer">Contact</li>
+        </ul>
+      </div>
+    </nav>
+  );
+};
+
+export default Navbar;
+
+
+hero
+const Hero = () => {
+  return (
+    <section>
+      <h1>Hi I'm Zaruq</h1>
+    </section>
+  );
+};
+
+export default Hero;
+
+
+import { motion } from "framer-motion";
+
+const Hero = () => {
+  return (
+    <section className="h-screen flex items-center justify-center px-6">
+      
+      <div className="text-center">
+        
+        <motion.h1
+          initial={{ opacity: 0, y: -50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="text-5xl md:text-7xl font-bold"
+        >
+          Hi, I'm <span className="text-blue-500">Zaruq</span>
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+          className="mt-6 text-xl text-gray-300"
+        >
+          Computer Engineering Student | Backend Developer | IT Support
+        </motion.p>
+
+        <motion.button
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+          className="mt-8 px-6 py-3 bg-blue-500 rounded-xl hover:bg-blue-600 transition"
+        >
+          View Projects
+        </motion.button>
+
+      </div>
+
+    </section>
+  );
+};
+
+export default Hero;
+
+Skills
+import { motion } from "framer-motion";
+
+const skills = [
+  "JavaScript",
+  "React",
+  "Node.js",
+  "Express",
+  "MongoDB",
+  "Git & GitHub",
+  "TailwindCSS",
+  "IT Support",
+];
+
+const Skills = () => {
+  return (
+    <section
+      id="skills"
+      className="min-h-screen bg-black text-white px-6 py-20"
+    >
+      <motion.h2
+        initial={{ opacity: 0, y: -30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="text-4xl font-bold text-center mb-12"
+      >
+        My <span className="text-blue-500">Skills</span>
+      </motion.h2>
+
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+        {skills.map((skill, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ delay: index * 0.1 }}
+            className="bg-zinc-900 rounded-2xl p-6 text-center hover:bg-blue-500 hover:scale-105 transition"
+          >
+            {skill}
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default Skills;
+
+
+
+ <button
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+         className="mt-6 text-xl text-white"
+        >
+          View Projects
+        </button>
